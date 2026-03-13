@@ -139,20 +139,82 @@ body, html {
     image-rendering: crisp-edges;
 }
 
+/* Viewer Controls Overlay */
+.viewer-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.control-group {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 8px 16px;
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.control-group.movement {
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 20px;
+    gap: 4px;
+}
+
+.horizontal-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn.active {
+    color: var(--accent-color);
+}
+
+#pan-up, #pan-down, #pan-left, #pan-right {
+    font-size: 1rem;
+}
+
+#toggle-rotate {
+    font-size: 1rem;
+}
+
 @media (max-width: 768px) {
-    .sidebar {
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        transform: translateX(-100%);
-    }
-
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .sidebar-toggle {
-        display: block;
+    .viewer-controls {
+        bottom: 20px;
+        scale: 0.9;
     }
 }

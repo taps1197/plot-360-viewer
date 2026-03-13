@@ -9,10 +9,10 @@ const tourConfig = {
         firstScene: "scene_download",
         sceneFadeDuration: 1000,
         autoLoad: true,
-        showZoomCtrl: true,
+        showZoomCtrl: false, // Using custom controls
         showFullscreenCtrl: true,
         compass: false,
-        autoRotate: -2,
+        autoRotate: 0, // Turned off by default as requested
     },
     scenes: {
         "scene_download": {
@@ -69,37 +69,36 @@ const tourConfig = {
                 }
             ]
         },
-        // Additional Images
-        "scene_4_mihan": { title: "Mihan Intersection", panorama: "images/4. Mihan intersec on wardha rd.jpg" },
-        "scene_5_samruddhi": { title: "Samruddhi Intersection", panorama: "images/5. Samruddhi intersec.on wardha rd.jpg" },
-        "scene_6_vca": { title: "VCA Stadium", panorama: "images/6. VCA Stadium.jpg" },
-        "scene_7_mohgaon": { title: "Mohgaon Metro Way", panorama: "images/7. Mohgaon metro st._ DRDO_ D-Mart_ way to project.jpg" },
-        "scene_8_iiit": { title: "IIIT / NLU", panorama: "images/8. IIIT_ NLU.jpg" },
-        "scene_9_butibori": { title: "Butibori Estate", panorama: "images/9. Butibori industrial estate.jpg" },
-        "scene_10_butibori_factory": { title: "Avaada Super Factory", panorama: "images/10. Addl.butibori (Avaada super factory in progress).jpg" },
-        "scene_nav_map": { title: "Navigation Map", panorama: "images/Navigation map (consolidated).PNG" },
-        "scene_nav_map_part1": { title: "Navigation Map - Part 1", panorama: "images/Navigation map-part 1 (updated) .jpg" },
-        "scene_nav_map_part2": { title: "Navigation Map - Part 2", panorama: "images/Navigation map-part 2.PNG" },
+        // Navigation & Industrial Scenes
+        "scene_mihan": { title: "Mihan Intersection", panorama: "images/mihan_intersection.jpg" },
+        "scene_samruddhi": { title: "Samruddhi Intersection", panorama: "images/samruddhi_intersection.jpg" },
+        "scene_vca": { title: "VCA Stadium", panorama: "images/vca_stadium.jpg" },
+        "scene_mohgaon": { title: "Mohgaon Metro Way", panorama: "images/mohgaon_metro.jpg" },
+        "scene_iiit": { title: "IIIT / NLU", panorama: "images/iiit_nlu.jpg" },
+        "scene_butibori_estate": { title: "Butibori Estate", panorama: "images/butibori_estate.jpg" },
+        "scene_butibori_factory": { title: "Avaada Super Factory", panorama: "images/butibori_factory.jpg" },
+        "scene_nav_map": { title: "Navigation Map", panorama: "images/nav_map_full.png" },
         // Unsplash Panoramas
-        "scene_unsplash_aj": { title: "Aerial View (aj-colores)", panorama: "images/aj-colores-ai5VAG9UOUM-unsplash.jpg" },
-        "scene_unsplash_bojan": { title: "Bojan Savnik Scene", panorama: "images/bojan-savnik-roQ-L6UBUgA-unsplash.jpg" },
-        "scene_unsplash_bryan": { title: "Bryan Goff Scene", panorama: "images/bryan-goff-IuyhXAia8EA-unsplash.jpg" },
-        "scene_unsplash_hisham": { title: "Hisham Alhoot Scene", panorama: "images/hisham-alhoot-Xcs3ylT7P0Q-unsplash.jpg" },
-        "scene_unsplash_kris": { title: "Kris Guico Scene", panorama: "images/kris-guico-rsB-he-ye7w-unsplash.jpg" },
-        "scene_unsplash_lok": { title: "Lok Yiu Cheung Scene", panorama: "images/lok-yiu-cheung-o6k0ZH1eOwg-unsplash.jpg" },
-        "scene_unsplash_one_zen": { title: "One Zen Scene", panorama: "images/one-zen-6vSM9aVfiyA-unsplash.jpg" },
-        "scene_unsplash_timothy": { title: "Timothy Oldfield Scene", panorama: "images/timothy-oldfield-luufnHoChRU-unsplash.jpg" },
-        "scene_unsplash_tomas1": { title: "Tomas CocaCola Scene 1", panorama: "images/tomas-cocacola-4AxeQEi0gQc-unsplash.jpg" },
-        "scene_unsplash_tomas2": { title: "Tomas CocaCola Scene 2", panorama: "images/tomas-cocacola-B7_M9yg-wfs-unsplash.jpg" },
-        "scene_unsplash_tomas3": { title: "Tomas CocaCola Scene 3", panorama: "images/tomas-cocacola-CSho4ziiwLo-unsplash.jpg" }
+        "scene_unsplash_aj": { title: "Aerial Landscape", panorama: "images/unsplash_aj.jpg" },
+        "scene_unsplash_bojan": { title: "Alpine View", panorama: "images/unsplash_bojan.jpg" },
+        "scene_unsplash_bryan": { title: "Starry Sky", panorama: "images/unsplash_bryan.jpg" },
+        "scene_unsplash_hisham": { title: "Desert Scene", panorama: "images/unsplash_hisham.jpg" },
+        "scene_unsplash_kris": { title: "Forest Road", panorama: "images/unsplash_kris.jpg" },
+        "scene_unsplash_lok": { title: "Cityscape", panorama: "images/unsplash_lok.jpg" },
+        "scene_unsplash_one_zen": { title: "One Zen Sanctuary", panorama: "images/unsplash_one_zen.jpg" },
+        "scene_unsplash_timothy": { title: "Mountain Trail", panorama: "images/unsplash_timothy.jpg" },
+        "scene_unsplash_tomas1": { title: "Panoramic Vista 1", panorama: "images/unsplash_tomas1.jpg" },
+        "scene_unsplash_tomas2": { title: "Panoramic Vista 2", panorama: "images/unsplash_tomas2.jpg" },
+        "scene_unsplash_tomas3": { title: "Panoramic Vista 3", panorama: "images/unsplash_tomas3.jpg" }
     }
 };
 
 // Initialize Viewer
 let viewer = null;
+let isAutoRotate = false; // Turned off by default
 
 function initTour() {
-    // Explicitly set equirectangular type and FOV bounds to help with seam issues
+    // Set equirectangular type and sphere bounds
     Object.keys(tourConfig.scenes).forEach(id => {
         tourConfig.scenes[id].type = "equirectangular";
         tourConfig.scenes[id].haov = 360;
@@ -114,6 +113,7 @@ function initTour() {
 
 function populateSidebar() {
     const sceneList = document.getElementById('scene-list');
+    if (!sceneList) return;
     sceneList.innerHTML = '';
 
     Object.keys(tourConfig.scenes).forEach(sceneId => {
@@ -145,7 +145,6 @@ function switchScene(sceneId) {
             el.classList.toggle('active', el.dataset.id === sceneId);
         });
 
-        // Close sidebar on mobile after selection
         if (window.innerWidth <= 768) {
             document.getElementById('sidebar').classList.remove('open');
         }
@@ -156,15 +155,78 @@ function setupEventListeners() {
     const toggle = document.getElementById('sidebar-toggle');
     const sidebar = document.getElementById('sidebar');
     
-    toggle.onclick = () => {
-        sidebar.classList.toggle('open');
-    };
+    if (toggle && sidebar) {
+        toggle.onclick = () => {
+            sidebar.classList.toggle('open');
+        };
+    }
 
     viewer.on('scenechange', (sceneId) => {
         document.querySelectorAll('.scene-item').forEach(el => {
             el.classList.toggle('active', el.dataset.id === sceneId);
         });
     });
+
+    // Custom Controls
+    const btnRotate = document.getElementById('toggle-rotate');
+    const btnZoomIn = document.getElementById('zoom-in');
+    const btnZoomOut = document.getElementById('zoom-out');
+    const btnUp = document.getElementById('pan-up');
+    const btnDown = document.getElementById('pan-down');
+    const btnLeft = document.getElementById('pan-left');
+    const btnRight = document.getElementById('pan-right');
+
+    const rotateSpeed = -2;
+
+    if (btnRotate) {
+        // Remove active class initially since isAutoRotate is false
+        btnRotate.classList.remove('active');
+        
+        btnRotate.onclick = () => {
+            isAutoRotate = !isAutoRotate;
+            if (isAutoRotate) {
+                viewer.startAutoRotate(rotateSpeed);
+                btnRotate.classList.add('active');
+            } else {
+                viewer.stopAutoRotate();
+                btnRotate.classList.remove('active');
+            }
+        };
+    }
+
+    if (btnZoomIn) {
+        btnZoomIn.onclick = () => {
+            viewer.setHfov(viewer.getHfov() - 10);
+        };
+    }
+
+    if (btnZoomOut) {
+        btnZoomOut.onclick = () => {
+            viewer.setHfov(viewer.getHfov() + 10);
+        };
+    }
+
+    const panStep = 10;
+    if (btnUp) {
+        btnUp.onclick = () => {
+            viewer.setPitch(viewer.getPitch() + panStep);
+        };
+    }
+    if (btnDown) {
+        btnDown.onclick = () => {
+            viewer.setPitch(viewer.getPitch() - panStep);
+        };
+    }
+    if (btnLeft) {
+        btnLeft.onclick = () => {
+            viewer.setYaw(viewer.getYaw() - panStep);
+        };
+    }
+    if (btnRight) {
+        btnRight.onclick = () => {
+            viewer.setYaw(viewer.getYaw() + panStep);
+        };
+    }
 }
 
 // Start once DOM is ready
