@@ -6,90 +6,64 @@
 // Scene Configuration
 const tourConfig = {
     default: {
-        firstScene: "scene_download",
+        firstScene: "scene_butibori_estate",
         sceneFadeDuration: 1000,
         autoLoad: true,
-        showZoomCtrl: false, // Using custom controls
+        showZoomCtrl: true, 
         showFullscreenCtrl: true,
         compass: false,
-        autoRotate: 0, // Turned off by default as requested
+        autoRotate: 0,
     },
     scenes: {
-        "scene_download": {
-            title: "Main Entrance",
-            panorama: "images/download.jpeg",
-            pitch: -3,
-            yaw: 117,
-            hotSpots: [
-                {
-                    pitch: -2.1,
-                    yaw: 132.9,
-                    type: "scene",
-                    text: "Go to Garden Area",
-                    sceneId: "scene_pano_1761293435570"
-                }
-            ]
-        },
-        "scene_pano_1761293435570": {
-            title: "Garden Area",
-            panorama: "images/pano_1761293435570.jpg",
-            hotSpots: [
-                {
-                    pitch: -0.6,
-                    yaw: 37.1,
-                    type: "scene",
-                    text: "Go to Plot View",
-                    sceneId: "scene_pano_1761293936407"
-                }
-            ]
-        },
-        "scene_pano_1761293936407": {
-            title: "Plot View",
-            panorama: "images/pano_1761293936407.jpg",
-            hotSpots: [
-                {
-                    pitch: -0.6,
-                    yaw: 61.1,
-                    type: "scene",
-                    text: "Go to Boundary View",
-                    sceneId: "scene_pano_1761301794306"
-                }
-            ]
-        },
         "scene_pano_1761301794306": {
             title: "Boundary View",
-            panorama: "images/pano_1761301794306.jpg",
-            hotSpots: [
-                {
-                    pitch: -0.6,
-                    yaw: -132.1,
-                    type: "scene",
-                    text: "Back to Entrance",
-                    sceneId: "scene_download"
-                }
-            ]
+            type: "equirectangular",
+            panorama: "images/pano_1761301794306.jpg"
         },
-        // Navigation & Industrial Scenes
-        "scene_mihan": { title: "Mihan Intersection", panorama: "images/mihan_intersection.jpg" },
-        "scene_samruddhi": { title: "Samruddhi Intersection", panorama: "images/samruddhi_intersection.jpg" },
-        "scene_vca": { title: "VCA Stadium", panorama: "images/vca_stadium.jpg" },
-        "scene_mohgaon": { title: "Mohgaon Metro Way", panorama: "images/mohgaon_metro.jpg" },
-        "scene_iiit": { title: "IIIT / NLU", panorama: "images/iiit_nlu.jpg" },
-        "scene_butibori_estate": { title: "Butibori Estate", panorama: "images/butibori_estate.jpg" },
-        "scene_butibori_factory": { title: "Avaada Super Factory", panorama: "images/butibori_factory.jpg" },
-        "scene_nav_map": { title: "Navigation Map", panorama: "images/nav_map_full.png" },
+        "scene_mihan": { 
+            title: "Mihan Intersection", 
+            panorama: "images/mihan_intersection.jpg", 
+            type: "equirectangular" 
+        },
+        "scene_samruddhi": { 
+            title: "Samruddhi Intersection", 
+            panorama: "images/samruddhi_intersection.jpg", 
+            type: "equirectangular" 
+        },
+        "scene_vca": { 
+            title: "VCA Stadium", 
+            panorama: "images/vca_stadium.jpg", 
+            type: "equirectangular" 
+        },
+        "scene_mohgaon": { 
+            title: "Mohgaon Metro Way", 
+            panorama: "images/mohgaon_metro.jpg", 
+            type: "equirectangular" 
+        },
+        "scene_iiit": { 
+            title: "IIIT / NLU", 
+            panorama: "images/iiit_nlu.jpg", 
+            type: "equirectangular" 
+        },
+        "scene_butibori_estate": { 
+            title: "Butibori Estate", 
+            panorama: "images/butibori_estate.jpg", 
+            type: "equirectangular" 
+        },
+        "scene_butibori_factory": { 
+            title: "Avaada Super Factory", 
+            panorama: "images/butibori_factory.jpg", 
+            type: "equirectangular" 
+        },
         // Unsplash Panoramas
-        "scene_unsplash_aj": { title: "Aerial Landscape", panorama: "images/unsplash_aj.jpg" },
-        "scene_unsplash_bojan": { title: "Alpine View", panorama: "images/unsplash_bojan.jpg" },
-        "scene_unsplash_bryan": { title: "Starry Sky", panorama: "images/unsplash_bryan.jpg" },
-        "scene_unsplash_hisham": { title: "Desert Scene", panorama: "images/unsplash_hisham.jpg" },
-        "scene_unsplash_kris": { title: "Forest Road", panorama: "images/unsplash_kris.jpg" },
-        "scene_unsplash_lok": { title: "Cityscape", panorama: "images/unsplash_lok.jpg" },
-        "scene_unsplash_one_zen": { title: "One Zen Sanctuary", panorama: "images/unsplash_one_zen.jpg" },
-        "scene_unsplash_timothy": { title: "Mountain Trail", panorama: "images/unsplash_timothy.jpg" },
-        "scene_unsplash_tomas1": { title: "Panoramic Vista 1", panorama: "images/unsplash_tomas1.jpg" },
-        "scene_unsplash_tomas2": { title: "Panoramic Vista 2", panorama: "images/unsplash_tomas2.jpg" },
-        "scene_unsplash_tomas3": { title: "Panoramic Vista 3", panorama: "images/unsplash_tomas3.jpg" }
+        "scene_unsplash_bojan": { title: "Alpine View", panorama: "images/unsplash_bojan.jpg", type: "equirectangular" },
+        "scene_unsplash_bryan": { title: "Starry Sky", panorama: "images/unsplash_bryan.jpg", type: "equirectangular" },
+        "scene_unsplash_kris": { title: "Forest Road", panorama: "images/unsplash_kris.jpg", type: "equirectangular" },
+        "scene_unsplash_lok": { title: "Cityscape", panorama: "images/unsplash_lok.jpg", type: "equirectangular" },
+        "scene_unsplash_timothy": { title: "Mountain Trail", panorama: "images/unsplash_timothy.jpg", type: "equirectangular" },
+        "scene_unsplash_tomas1": { title: "Panoramic Vista 1", panorama: "images/unsplash_tomas1.jpg", type: "equirectangular" },
+        "scene_unsplash_tomas2": { title: "Panoramic Vista 2", panorama: "images/unsplash_tomas2.jpg", type: "equirectangular" },
+        "scene_unsplash_tomas3": { title: "Panoramic Vista 3", panorama: "images/unsplash_tomas3.jpg", type: "equirectangular" }
     }
 };
 
@@ -98,13 +72,6 @@ let viewer = null;
 let isAutoRotate = false; // Turned off by default
 
 function initTour() {
-    // Set equirectangular type and sphere bounds
-    Object.keys(tourConfig.scenes).forEach(id => {
-        tourConfig.scenes[id].type = "equirectangular";
-        tourConfig.scenes[id].haov = 360;
-        tourConfig.scenes[id].vaov = 180;
-    });
-
     viewer = pannellum.viewer('panorama', tourConfig);
     
     populateSidebar();
