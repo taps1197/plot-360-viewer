@@ -1,0 +1,118 @@
+<krpano version="1.21" title="Drone Virtual Tour">
+
+	<!-- Skin & Design Settings -->
+	<include url="https://krpano.com/releases/1.21/viewer/skin/vtourskin.xml" />
+	
+	<skin_settings maps="true"
+	               maps_type="google"
+	               maps_bing_api_key=""
+	               maps_google_api_key=""
+	               layout_width="100%"
+	               layout_maxwidth="814"
+	               controlbar_width="-24"
+	               controlbar_height="40"
+	               controlbar_offset="20"
+	               controlbar_offset_closed="-40"
+	               controlbar_overlap.no-fractionalscaling="10"
+	               controlbar_overlap.fractionalscaling="0"
+	               design_skin_images="vtourskin.png"
+	               design_bgcolor="0x2D3E50"
+	               design_bgalpha="0.8"
+	               design_bgborder="0"
+	               design_bgrounded="10"
+	               design_bgshadow="0 4 10 0x000000 0.3"
+	               design_thumbborder_bgborder="3 0xFFFFFF 1.0"
+	               design_thumbborder_padding="2"
+	               design_thumbborder_bgrounded="5"
+	               design_text_css="color:#FFFFFF; font-family:Arial;"
+	               design_text_shadow="1"
+	               />
+
+	<!-- Auto Rotation -->
+	<autorotate enabled="true" waittime="3.0" speed="-2.0" horizon="0.0" />
+
+	<!-- Mini Map Overlay -->
+	<layer name="minimap_container" type="container" keep="true" align="bottomright" x="20" y="20" width="250" height="250" bgcolor="0x000000" bgalpha="0.5" bgrounded="10" bgborder="2 0xFFFFFF 1.0">
+		<layer name="minimap" url="assets/navigation_map.png" align="center" width="100%" height="100%" />
+		
+		<!-- Map Markers -->
+		<layer name="marker_butibori" style="map_marker" x="-50" y="50" onclick="loadscene(scene_butibori_estate, null, MERGE, BLEND(1.0));" />
+		<layer name="marker_mihan" style="map_marker" x="-80" y="-40" onclick="loadscene(scene_mihan, null, MERGE, BLEND(1.0));" />
+		<layer name="marker_vca" style="map_marker" x="10" y="-10" onclick="loadscene(scene_vca, null, MERGE, BLEND(1.0));" />
+	</layer>
+
+	<style name="map_marker" type="container" width="12" height="12" bgcolor="0xFF0000" bgalpha="1.0" bgrounded="6" bgborder="2 0xFFFFFF 1.0" cursor="pointer" />
+
+	<!-- Custom Hotspot Style -->
+	<style name="nav_arrow_style" 
+	       url="assets/arrow.png" 
+	       scale="0.5" 
+	       edge="center" 
+	       oy="-20" 
+	       distorted="true" 
+	       onclick="loadscene(get(linkedscene), null, MERGE, BLEND(1.0));" 
+	       onover="set(scale, 0.6); set(tooltip_visible, true);" 
+	       onout="set(scale, 0.5); set(tooltip_visible, false);"
+	       />
+
+	<!-- Startup Scene -->
+	<action name="startup" autorun="onstart">
+		if(startscene === null OR !scene[get(startscene)], copy(startscene,scene[0].name); );
+		loadscene(get(startscene), null, MERGE);
+	</action>
+
+	<!-- Scenes -->
+	<scene name="scene_butibori_estate" title="Butibori Estate" onstart="" thumburl="panos/butibori_estate.jpg" lat="" lng="" heading="">
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+		<preview url="panos/butibori_estate.jpg" />
+		<image>
+			<sphere url="panos/butibori_estate.jpg" />
+		</image>
+		
+		<!-- Hotspots -->
+		<hotspot name="spot1" style="nav_arrow_style" ath="0" atv="-15" rotate="0" linkedscene="scene_mihan" tooltip="Go to Mihan Intersection" />
+		<hotspot name="spot2" style="nav_arrow_style" ath="120" atv="-15" rotate="120" linkedscene="scene_butibori_factory" tooltip="Go to Avaada Super Factory" />
+	</scene>
+
+	<scene name="scene_mihan" title="Mihan Intersection">
+		<view hlookat="0.0" vlookat="0.0" fov="120" />
+		<image><sphere url="panos/mihan_intersection.jpg" /></image>
+		<hotspot name="spot1" style="nav_arrow_style" ath="110" atv="-5" linkedscene="scene_samruddhi" tooltip="Go to Samruddhi Intersection" />
+		<hotspot name="spot2" style="nav_arrow_style" ath="-110" atv="-5" linkedscene="scene_butibori_estate" tooltip="Go to Butibori Estate" />
+	</scene>
+
+	<scene name="scene_samruddhi" title="Samruddhi Intersection">
+		<view hlookat="0.0" vlookat="0.0" fov="120" />
+		<image><sphere url="panos/samruddhi_intersection.jpg" /></image>
+		<hotspot name="spot1" style="nav_arrow_style" ath="45" atv="-5" linkedscene="scene_vca" tooltip="Go to VCA Stadium" />
+		<hotspot name="spot2" style="nav_arrow_style" ath="-135" atv="-5" linkedscene="scene_mihan" tooltip="Go to Mihan Intersection" />
+	</scene>
+
+	<scene name="scene_vca" title="VCA Stadium">
+		<view hlookat="0.0" vlookat="0.0" fov="120" />
+		<image><sphere url="panos/vca_stadium.jpg" /></image>
+		<hotspot name="spot1" style="nav_arrow_style" ath="90" atv="-10" linkedscene="scene_mohgaon" tooltip="Go to Mohgaon Metro Way" />
+		<hotspot name="spot2" style="nav_arrow_style" ath="-90" atv="-10" linkedscene="scene_samruddhi" tooltip="Go to Samruddhi Intersection" />
+	</scene>
+
+	<scene name="scene_mohgaon" title="Mohgaon Metro Way">
+		<view hlookat="0.0" vlookat="0.0" fov="120" />
+		<image><sphere url="panos/mohgaon_metro.jpg" /></image>
+		<hotspot name="spot1" style="nav_arrow_style" ath="30" atv="-5" linkedscene="scene_iiit" tooltip="Go to IIIT / NLU" />
+		<hotspot name="spot2" style="nav_arrow_style" ath="-150" atv="-5" linkedscene="scene_vca" tooltip="Go to VCA Stadium" />
+	</scene>
+
+	<scene name="scene_iiit" title="IIIT / NLU">
+		<view hlookat="0.0" vlookat="0.0" fov="120" />
+		<image><sphere url="panos/iiit_nlu.jpg" /></image>
+		<hotspot name="spot1" style="nav_arrow_style" ath="160" atv="-5" linkedscene="scene_butibori_estate" tooltip="Back to Estate" />
+		<hotspot name="spot2" style="nav_arrow_style" ath="-20" atv="-5" linkedscene="scene_mohgaon" tooltip="Go to Mohgaon Metro Way" />
+	</scene>
+
+	<scene name="scene_butibori_factory" title="Avaada Super Factory">
+		<view hlookat="0.0" vlookat="0.0" fov="120" />
+		<image><sphere url="panos/butibori_factory.jpg" /></image>
+		<hotspot name="spot1" style="nav_arrow_style" ath="-60" atv="-10" linkedscene="scene_butibori_estate" tooltip="Back to Estate" />
+	</scene>
+
+</krpano>

@@ -1,51 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>360° Virtual Tour Viewer</title>
-    <!-- Pannellum CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css">
-    <link rel="stylesheet" href="style.css">
+    <title>360° Drone Virtual Tour | Marzipano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; background-color: #000; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        #pano { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+        /* UI Overlay */
+        .overlay { position: absolute; z-index: 100; pointer-events: none; }
+        .interactive { pointer-events: auto; }
+
+        /* Header */
+        .header { top: 20px; left: 20px; background: rgba(26, 26, 26, 0.4); backdrop-filter: blur(15px); padding: 16px 24px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); color: white; }
+        .header h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.5px; }
+        .header p { margin: 4px 0 0; font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); }
+
+        /* Controls */
+        .controls { bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; align-items: flex-end; }
+        .control-panel { background: rgba(26, 26, 26, 0.4); backdrop-filter: blur(15px); padding: 12px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; gap: 8px; }
+        .btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; color: white; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .btn:hover { background: #007aff; border-color: #007aff; box-shadow: 0 0 15px rgba(0, 122, 255, 0.5); transform: translateY(-2px); }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* Mini Map */
+        .minimap-container { bottom: 30px; right: 30px; width: 220px; height: 180px; background: rgba(26, 26, 26, 0.4); backdrop-filter: blur(15px); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px; overflow: hidden; position: absolute; }
+        .minimap { width: 100%; height: 100%; background-image: url('assets/navigation_map.png'); background-size: cover; background-position: center; border-radius: 16px; position: relative; }
+        .map-marker { position: absolute; width: 10px; height: 10px; background: white; border: 2px solid #007aff; border-radius: 50%; cursor: pointer; transform: translate(-50%, -50%); transition: all 0.3s; }
+        .map-marker:hover { background: #007aff; transform: translate(-50%, -50%) scale(1.5); }
+        .map-marker.active { background: #007aff; box-shadow: 0 0 10px #007aff; width: 14px; height: 14px; }
+
+        /* Hotspots */
+        .hotspot { width: 60px; height: 60px; cursor: pointer; transition: all 0.3s; }
+        .hotspot img { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+        .hotspot:hover img { transform: scale(1.2) translateY(-5px); }
+        .hotspot-tooltip { background: rgba(0, 0, 0, 0.7); color: white; padding: 4px 12px; border-radius: 8px; font-size: 12px; margin-top: 8px; white-space: nowrap; visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+        .hotspot:hover .hotspot-tooltip { visibility: visible; opacity: 1; }
+
+        @media (max-width: 768px) {
+            .minimap-container { width: 150px; height: 120px; bottom: 100px; right: 20px; }
+            .controls { bottom: 20px; }
+            .header { padding: 12px 16px; border-radius: 16px; }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="app-container">
-        <aside id="sidebar" class="sidebar">
-            <div class="sidebar-header">
-                <h2>360° Tour</h2>
-                <p>Panorama Scenes</p>
-            </div>
-            <nav id="scene-list" class="scene-list">
-                <!-- Scenes will be populated here dynamically -->
-            </nav>
-        </aside>
+<div id="pano"></div>
 
-        <main class="viewer-area">
-            <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Sidebar">
-                <span class="icon">☰</span>
-            </button>
-            <div id="panorama"></div>
+<div class="overlay header interactive">
+    <h1>Drone Virtual Tour</h1>
+    <p>Professional Marzipano Experience</p>
+</div>
 
-            <div class="viewer-controls">
-                <div class="control-panel movement">
-                    <button class="control-btn" id="pan-up" title="Pan Up"><span class="icon-up"></span></button>
-                    <button class="control-btn" id="pan-left" title="Pan Left"><span class="icon-left"></span></button>
-                    <button class="control-btn" id="go-home" title="Go Home"><span class="icon-home"></span></button>
-                    <button class="control-btn" id="pan-right" title="Pan Right"><span class="icon-right"></span></button>
-                    <button class="control-btn" id="pan-down" title="Pan Down"><span class="icon-down"></span></button>
-                </div>
-                <div class="control-panel action">
-                    <button class="control-btn" id="zoom-in" title="Zoom In"><span class="icon-plus"></span></button>
-                    <button class="control-btn" id="zoom-out" title="Zoom Out"><span class="icon-minus"></span></button>
-                    <button class="control-btn active" id="toggle-rotate" title="Toggle Auto-Rotation"><span class="icon-rotate"></span></button>
-                </div>
-            </div>
-        </main>
+<div class="overlay controls interactive">
+    <div class="control-panel">
+        <button class="btn" id="pan-left" title="Pan Left">
+            <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+        </button>
+        <button class="btn" id="pan-up" title="Pan Up">
+            <svg viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
+        </button>
+        <button class="btn" id="pan-down" title="Pan Down">
+            <svg viewBox="0 0 24 24"><path d="M12 16l6-6-1.41-1.41L12 13.17 7.41 8.59 6 10z"/></svg>
+        </button>
+        <button class="btn" id="pan-right" title="Pan Right">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </button>
     </div>
+    <div class="control-panel">
+        <button class="btn" id="zoom-in" title="Zoom In">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+        <button class="btn" id="zoom-out" title="Zoom Out">
+            <svg viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+        </button>
+        <button class="btn active" id="toggle-rotate" title="Toggle Rotation">
+            <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+        </button>
+        <button class="btn" id="go-home" title="Go Home">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </button>
+    </div>
+</div>
 
-    <!-- Pannellum JS -->
-    <script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
-    <script src="viewer.js"></script>
+<div class="minimap-container interactive">
+    <div class="minimap" id="minimap">
+        <!-- Markers populated by JS -->
+    </div>
+</div>
+
+    <!-- Marzipano Library -->
+    <script src="https://cdn.jsdelivr.net/npm/marzipano@0.10.2/dist/marzipano.js"></script>
+<script src="data.js"></script>
+<script>
+    'use strict';
+
+    (function() {
+        var Marzipano = window.Marzipano;
+        var panoElement = document.getElementById('pano');
+
+        // Create viewer
+        var viewer = new Marzipano.Viewer(panoElement, {
+            controls: { mouseViewMode: APP_DATA.settings.mouseViewMode }
+        });
+
+        var scenes = [];
+        var currentSceneId = null;
+
+        // Initialize scenes
+        for (var i = 0; i < APP_DATA.scenes.length; i++) {
+            (function() {
+                var sceneData = APP_DATA.scenes[i];
+                var source = Marzipano.ImageUrlSource.fromString(sceneData.imageUrl);
+                var geometry = new Marzipano.EquirectGeometry([{ width: 4000 }]);
+                var limiter = Marzipano.RectilinearView.limit.traditional(4096, 120*Math.PI/180);
+                var view = new Marzipano.RectilinearView({ fov: Math.PI/2 }, limiter);
+
+                var scene = viewer.createScene({
+                    source: source,
+                    geometry: geometry,
+                    view: view,
+                    pinFirstLevel: true
+                });
+
+                // Add hotspots
+                for (var j = 0; j < sceneData.hotspots.length; j++) {
+                    var hotspotData = sceneData.hotspots[j];
+                    var element = document.createElement('div');
+                    element.classList.add('hotspot');
+                    element.innerHTML = '<img src="assets/arrow.png"><div class="hotspot-tooltip">' + hotspotData.text + '</div>';
+                    
+                    (function(target) {
+                        element.addEventListener('click', function() {
+                            switchScene(target);
+                        });
+                    })(hotspotData.target);
+
+                    scene.hotspotContainer().createHotspot(element, { yaw: hotspotData.yaw, pitch: hotspotData.pitch });
+                }
+
+                scenes[sceneData.id] = {
+                    scene: scene,
+                    data: sceneData
+                };
+
+                // Add map marker
+                var marker = document.createElement('div');
+                marker.classList.add('map-marker');
+                marker.style.left = sceneData.mapX + '%';
+                marker.style.top = sceneData.mapY + '%';
+                marker.setAttribute('id', 'marker-' + sceneData.id);
+                marker.addEventListener('click', function() {
+                    switchScene(sceneData.id);
+                });
+                document.getElementById('minimap').appendChild(marker);
+            })();
+        }
+
+        function switchScene(id) {
+            if (currentSceneId) {
+                document.getElementById('marker-' + currentSceneId).classList.remove('active');
+            }
+            scenes[id].scene.switchTo({ transitionDuration: 1000 });
+            document.getElementById('marker-' + id).classList.add('active');
+            currentSceneId = id;
+        }
+
+        // Controls
+        var velocity = 0.5;
+        var friction = 2;
+        document.getElementById('pan-up').addEventListener('click', function() { viewer.view().setPitch(viewer.view().pitch() + 0.1); });
+        document.getElementById('pan-down').addEventListener('click', function() { viewer.view().setPitch(viewer.view().pitch() - 0.1); });
+        document.getElementById('pan-left').addEventListener('click', function() { viewer.view().setYaw(viewer.view().yaw() - 0.1); });
+        document.getElementById('pan-right').addEventListener('click', function() { viewer.view().setYaw(viewer.view().yaw() + 0.1); });
+        
+        document.getElementById('zoom-in').addEventListener('click', function() { viewer.view().setFov(viewer.view().fov() * 0.9); });
+        document.getElementById('zoom-out').addEventListener('click', function() { viewer.view().setFov(viewer.view().fov() * 1.1); });
+        
+        var isAutoRotate = true;
+        document.getElementById('toggle-rotate').addEventListener('click', function() {
+            isAutoRotate = !isAutoRotate;
+            this.classList.toggle('active', isAutoRotate);
+        });
+
+        document.getElementById('go-home').addEventListener('click', function() {
+            switchScene(APP_DATA.scenes[0].id);
+        });
+
+        // Loop for auto-rotation
+        function update() {
+            if (isAutoRotate) {
+                viewer.view().setYaw(viewer.view().yaw() + 0.001);
+            }
+            window.requestAnimationFrame(update);
+        }
+        update();
+
+        // Start tour
+        switchScene(APP_DATA.scenes[0].id);
+
+    })();
+</script>
+
 </body>
 </html>
