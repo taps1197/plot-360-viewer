@@ -1,0 +1,18 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#panorama {
+    width: 100%;
+    height: 100%;
+}
+
+/* Custom hotspot styling if needed */
+.pnlm-hotspot-base {
+    cursor: pointer;
+}
