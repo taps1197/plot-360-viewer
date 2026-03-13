@@ -1,5 +1,7 @@
 ## 360° Virtual Tour Viewer
 
+[**Live Demo**](https://taps1197.github.io/plot-360-viewer/)
+
 A lightweight, static web app for viewing 360° (equirectangular) panoramas using the Pannellum JS library. The sidebar lists available scenes and the main viewer shows the currently selected panorama with basic navigation and zoom controls.
 
 ### Features
