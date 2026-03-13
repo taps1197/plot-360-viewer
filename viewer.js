@@ -7,55 +7,86 @@
 const tourConfig = {
     default: {
         firstScene: "scene_butibori_estate",
-        sceneFadeDuration: 1000,
+        sceneFadeDuration: 2000,
         autoLoad: true,
-        showZoomCtrl: true, 
+        showZoomCtrl: false, 
         showFullscreenCtrl: true,
-        compass: false,
-        autoRotate: 0,
+        compass: true,
+        autoRotate: -2,
+        autoRotateInactivityDelay: 3000,
     },
     scenes: {
         "scene_pano_1761301794306": {
             title: "Boundary View",
             type: "equirectangular",
-            panorama: "images/pano_1761301794306.jpg"
+            panorama: "images/pano_1761301794306.jpg",
+            hotSpots: [
+                { pitch: -10, yaw: 170, type: "scene", text: "Back to Estate", sceneId: "scene_butibori_estate" }
+            ]
         },
         "scene_mihan": { 
             title: "Mihan Intersection", 
             panorama: "images/mihan_intersection.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -5, yaw: 110, type: "scene", text: "Samruddhi Intersection", sceneId: "scene_samruddhi" },
+                { pitch: -5, yaw: -110, type: "scene", text: "Butibori Estate", sceneId: "scene_butibori_estate" }
+            ]
         },
         "scene_samruddhi": { 
             title: "Samruddhi Intersection", 
             panorama: "images/samruddhi_intersection.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -5, yaw: 45, type: "scene", text: "VCA Stadium", sceneId: "scene_vca" },
+                { pitch: -5, yaw: -135, type: "scene", text: "Mihan Intersection", sceneId: "scene_mihan" }
+            ]
         },
         "scene_vca": { 
             title: "VCA Stadium", 
             panorama: "images/vca_stadium.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -10, yaw: 90, type: "scene", text: "Mohgaon Metro Way", sceneId: "scene_mohgaon" },
+                { pitch: -10, yaw: -90, type: "scene", text: "Samruddhi Intersection", sceneId: "scene_samruddhi" }
+            ]
         },
         "scene_mohgaon": { 
             title: "Mohgaon Metro Way", 
             panorama: "images/mohgaon_metro.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -5, yaw: 30, type: "scene", text: "IIIT / NLU", sceneId: "scene_iiit" },
+                { pitch: -5, yaw: -150, type: "scene", text: "VCA Stadium", sceneId: "scene_vca" }
+            ]
         },
         "scene_iiit": { 
             title: "IIIT / NLU", 
             panorama: "images/iiit_nlu.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -5, yaw: 160, type: "scene", text: "Butibori Estate", sceneId: "scene_butibori_estate" },
+                { pitch: -5, yaw: -20, type: "scene", text: "Mohgaon Metro Way", sceneId: "scene_mohgaon" }
+            ]
         },
         "scene_butibori_estate": { 
             title: "Butibori Estate", 
             panorama: "images/butibori_estate.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -15, yaw: 0, type: "scene", text: "Mihan Intersection", sceneId: "scene_mihan" },
+                { pitch: -15, yaw: 120, type: "scene", text: "Avaada Super Factory", sceneId: "scene_butibori_factory" },
+                { pitch: -15, yaw: -120, type: "scene", text: "Boundary View", sceneId: "scene_pano_1761301794306" }
+            ]
         },
         "scene_butibori_factory": { 
             title: "Avaada Super Factory", 
             panorama: "images/butibori_factory.jpg", 
-            type: "equirectangular" 
+            type: "equirectangular",
+            hotSpots: [
+                { pitch: -10, yaw: -60, type: "scene", text: "Back to Estate", sceneId: "scene_butibori_estate" }
+            ]
         },
-        // Unsplash Panoramas
         "scene_unsplash_bojan": { title: "Alpine View", panorama: "images/unsplash_bojan.jpg", type: "equirectangular" },
         "scene_unsplash_bryan": { title: "Starry Sky", panorama: "images/unsplash_bryan.jpg", type: "equirectangular" },
         "scene_unsplash_kris": { title: "Forest Road", panorama: "images/unsplash_kris.jpg", type: "equirectangular" },
@@ -142,13 +173,12 @@ function setupEventListeners() {
     const btnDown = document.getElementById('pan-down');
     const btnLeft = document.getElementById('pan-left');
     const btnRight = document.getElementById('pan-right');
+    const btnHome = document.getElementById('go-home');
 
     const rotateSpeed = -2;
+    isAutoRotate = true; // Match default config
 
     if (btnRotate) {
-        // Remove active class initially since isAutoRotate is false
-        btnRotate.classList.remove('active');
-        
         btnRotate.onclick = () => {
             isAutoRotate = !isAutoRotate;
             if (isAutoRotate) {
@@ -158,6 +188,12 @@ function setupEventListeners() {
                 viewer.stopAutoRotate();
                 btnRotate.classList.remove('active');
             }
+        };
+    }
+
+    if (btnHome) {
+        btnHome.onclick = () => {
+            switchScene(tourConfig.default.firstScene);
         };
     }
 
