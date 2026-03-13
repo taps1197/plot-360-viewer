@@ -26,29 +26,14 @@ A lightweight, static web app for viewing 360° (equirectangular) panoramas usin
 
 ### Getting started locally
 
-1. **Clone the repository**
+To view the tour, serve the project root using a static web server:
 
-   ```bash
-   git clone <your-github-repo-url> plot-360-viewer
-   cd plot-360-viewer
-   ```
+```bash
+# Using Python 3
+python -m http.server 8000
+```
 
-2. **Add your images**
-
-   - Create an `images` folder (next to `index.html` if it does not exist).
-   - Place your equirectangular panorama images inside it.
-   - Update `tourConfig.scenes` in `viewer.js` so each scene points to the correct file path and has a readable title.
-
-3. **Run a simple local server**
-
-   Many browsers block local file access, so use a small static server:
-
-   ```bash
-   # Python 3
-   python -m http.server 8000
-   ```
-
-   Then open `http://localhost:8000` in your browser and click through the scenes in the sidebar.
+Then open `http://localhost:8000` in your browser.
 
 > [!NOTE]
 > The default scene is set to **Butibori Estate** to ensure immediate visibility of the premium industrial plots.
